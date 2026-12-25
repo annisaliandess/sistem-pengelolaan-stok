@@ -98,6 +98,6 @@ pacific-jaya/
 ## Tim Pengembang
 
 Proyek Mata Kuliah **Administrasi Basis Data — Kelas A3 (Kelompok 13)**:
-- Annisa Liandes (`250180123`)
-- Gamaliel Toto Sinulingga (`250180113`)
-- Lidya Wulan Cahya (`250180103`)
+- Annisa Liandes
+- Gamaliel Toto Sinulingga
+- Lidya Wulan Cahya
