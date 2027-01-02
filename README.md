@@ -71,6 +71,34 @@ Seluruh aturan inti inventori dijalankan di MariaDB/InnoDB dengan rincian objek 
 
 ---
 
+## Deploy ke Railway
+
+Proyek ini sudah dilengkapi `Dockerfile`, `docker/entrypoint.sh`, dan `database/pacific_jaya_railway.sql` (tanpa `DEFINER` maupun `CREATE DATABASE` agar langsung kompatibel dengan basis data terkelola).
+
+1. Buat project baru di Railway lalu tambahkan layanan **MariaDB** (disarankan) atau MySQL, dan hubungkan dengan repositori GitHub proyek ini.
+2. Pada service Laravel, atur **Variables** berikut (hubungkan `DB_*` ke variabel service MariaDB Railway):
+   ```env
+   APP_NAME="Pacific Jaya"
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_KEY=base64:...   # hasil php artisan key:generate --show
+   APP_URL=https://<domain-railway-anda>
+
+   DB_CONNECTION=mysql
+   DB_HOST=${{MariaDB.MYSQLHOST}}
+   DB_PORT=${{MariaDB.MYSQLPORT}}
+   DB_DATABASE=${{MariaDB.MYSQLDATABASE}}
+   DB_USERNAME=${{MariaDB.MYSQLUSER}}
+   DB_PASSWORD=${{MariaDB.MYSQLPASSWORD}}
+
+   SESSION_DRIVER=file
+   CACHE_STORE=file
+   QUEUE_CONNECTION=sync
+   ```
+3. Saat kontainer pertama kali menyala dan mendeteksi tabel `barang` belum ada, `docker/entrypoint.sh` akan otomatis mengimpor `database/pacific_jaya_railway.sql` (12 tabel, 13 CHECK constraint, 7 index, 8 trigger, 5 view).
+
+---
+
 ## Backup & Uji Restore Basis Data
 
 Proyek ini menyediakan skrip PowerShell di folder [`scripts/`](scripts/) untuk pencadangan harian (`mysqldump --triggers --routines`) dan pengujian pemulihan ke basis data uji terpisah:
